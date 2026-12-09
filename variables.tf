@@ -19,6 +19,10 @@ Optional:
             - organizational_unit_distinguished_name (optional)
             - password (required)
             - username (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -39,6 +43,11 @@ EOT
         password                               = string
         username                               = string
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

@@ -26,5 +26,14 @@ resource "aws_fsx_ontap_storage_virtual_machine" "fsx_ontap_storage_virtual_mach
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
